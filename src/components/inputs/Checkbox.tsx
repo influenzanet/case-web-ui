@@ -6,6 +6,7 @@ interface CheckboxProps {
   className?: string;
   name: string;
   checked: boolean;
+  disabled?: boolean;
   label?: string;
   onChange: (value: boolean) => void;
   onClick?: () => void;
@@ -27,6 +28,7 @@ const Checkbox: React.FC<CheckboxProps> = (props) => {
         name={props.name}
         id={props.id}
         checked={props.checked}
+        disabled={props.disabled}
         onChange={(event) => {
           const checked = event.target.checked;
           props.onChange(checked);
