@@ -19,7 +19,10 @@ jobs:
           node-version: '20.7.0'
           registry-url: 'https://registry.npmjs.org'
       - run: yarn
-      - run: yarn publish --access public
+      # Prerelease builds go out under the staging dist-tag, as app-core's workflow does,
+      # so that publishing one does not move `latest` for every country that installs
+      # this package.
+      - run: yarn publish --access public --tag staging
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
           NPM_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
