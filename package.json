@@ -2,6 +2,10 @@
   "name": "@influenzanet/case-web-ui",
   "version": "1.15.2-staging",
   "description": "React components for CASE",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/influenzanet/case-web-ui.git"
+  },
   "scripts": {
     "build": "rollup -c",
     "storybook": "start-storybook -p 6006 -s ./exampleContent ",

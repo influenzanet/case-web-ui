@@ -6,23 +6,26 @@ on:
     tags:
       - "v*"
 
+permissions:
+  id-token: write
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
     permissions:
       contents: read
       packages: write
+      id-token: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: '20.7.0'
+          node-version: '24'
           registry-url: 'https://registry.npmjs.org'
+          package-manager-cache: false
       - run: yarn
-      # Prerelease builds go out under the staging dist-tag, as app-core's workflow does,
-      # so that publishing one does not move `latest` for every country that installs
-      # this package.
-      - run: yarn publish --access public --tag staging
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-          NPM_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      # The dist-tag is unconditional, as it is in app-core: every publish from this workflow
+      # lands under `staging`, prerelease or not, so `latest` never moves by accident. npm also
+      # refuses to publish a prerelease version without a tag.
+      - run: npm publish --access public --provenance --tag staging
